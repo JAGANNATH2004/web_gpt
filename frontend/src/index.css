@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   WeatherGPT Design Tokens
+   Warm editorial almanac palette — single restrained terracotta accent.
+   ========================================================================== */
+:root {
+  /* Surfaces */
+  --color-paper: #f7f5f0;
+  --color-paper-alt: #efece5;
+  --color-paper-elevated: #fcfbf8;
+  --color-paper-hover: #e7e3da;
+
+  /* Ink & Rules (all text tokens meet >= 4.5:1 contrast on --color-paper) */
+  --color-ink: #191918;
+  --color-ink-secondary: #4a4741;
+  --color-ink-muted: #666258;
+  --color-hairline: #dbd5c9;
+  --color-hairline-strong: #bfb7a8;
+
+  /* Primary Accent (reserved strictly for primary actions, active state, focus) */
+  --color-accent: #b44d24;
+  --color-accent-hover: #963e1b;
+  --color-accent-text: #8f3a18;
+  --color-accent-wash: #f4e6de;
+
+  /* Meteorological & Semantic Tones */
+  --color-rain: #2f5d78;
+  --color-rain-wash: #e6eef2;
+  --color-severe: #9e2a2b;
+  --color-severe-wash: #f6e7e7;
+  --color-caution: #8a4f10;
+  --color-caution-wash: #f6ede0;
+  --color-calm: #2c5e41;
+  --color-calm-wash: #e5eee8;
+
+  /* Typography */
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Instrument Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Radii & Motion */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --ease-out-physical: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 210ms;
+
+  /* Spacing rhythm */
+  --space-section: 2.5rem;
+  --control-height: 2.875rem; /* 46px comfortable touch target */
+}
+
+/* Warm charcoal dark mode — calm editorial contrast, no neon glows */
+:root[data-theme="dark"] {
+  --color-paper: #161615;
+  --color-paper-alt: #1e1d1b;
+  --color-paper-elevated: #23221f;
+  --color-paper-hover: #2a2925;
+
+  --color-ink: #f2efe9;
+  --color-ink-secondary: #c5c0b6;
+  --color-ink-muted: #9c968b;
+  --color-hairline: #312f2a;
+  --color-hairline-strong: #4a463f;
+
+  --color-accent: #c96236;
+  --color-accent-hover: #d8744a;
+  --color-accent-text: #e48b63;
+  --color-accent-wash: #342118;
+
+  --color-rain: #75a8c4;
+  --color-rain-wash: #1d2b33;
+  --color-severe: #e28080;
+  --color-severe-wash: #331f1f;
+  --color-caution: #dda863;
+  --color-caution-wash: #33291b;
+  --color-calm: #77b38e;
+  --color-calm-wash: #1c2c22;
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+@theme {
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Instrument Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-paper: #f7f5f0;
+  --color-paper-alt: #efece5;
+  --color-paper-elevated: #fcfbf8;
+  --color-paper-hover: #e7e3da;
+
+  --color-ink: #191918;
+  --color-ink-secondary: #4a4741;
+  --color-ink-muted: #666258;
+  --color-hairline: #dbd5c9;
+  --color-hairline-strong: #bfb7a8;
+
+  --color-accent: #b44d24;
+  --color-accent-hover: #963e1b;
+  --color-accent-text: #8f3a18;
+  --color-accent-wash: #f4e6de;
+
+  --color-rain: #2f5d78;
+  --color-rain-wash: #e6eef2;
+  --color-severe: #9e2a2b;
+  --color-severe-wash: #f6e7e7;
+  --color-caution: #8a4f10;
+  --color-caution-wash: #f6ede0;
+  --color-calm: #2c5e41;
+  --color-calm-wash: #e5eee8;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition:
+      background-color var(--duration-fast) var(--ease-out-physical),
+      border-color var(--duration-fast) var(--ease-out-physical),
+      color var(--duration-fast) var(--ease-out-physical),
+      opacity var(--duration-fast) var(--ease-out-physical);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* Quiet hairline scrollbars */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-hairline-strong);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ink-muted);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle geometry-matching loading pulse (calm opacity shift, no bounce) */
+@keyframes calmPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.skeleton-block {
+  background-color: var(--color-paper-hover);
+  border-radius: var(--radius-xs);
+  animation: calmPulse 1.6s ease-in-out infinite;
+}
